@@ -1,6 +1,6 @@
 {
   "name": "@miorin/dsh-claudelike-ui",
-  "version": "1.0.0",
+  "version": "1.0.2",
   "license": "MIT",
   "type": "module",
   "description": "A non-destructive claude.ai-inspired visual skin for DeepSeek Harness.",
@@ -11,7 +11,7 @@
     "./icon": "./icon.svg"
   },
   "engines": {
-    "dsh": ">=0.2.3-alpha.4"
+    "dsh": ">=0.2.3-alpha.4 <0.2.4-0"
   },
   "files": [
     "index.js",
