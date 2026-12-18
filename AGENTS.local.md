@@ -8,6 +8,15 @@ This file supplements [AGENTS.md](AGENTS.md); read that file first.
 `dsh-claudelike-ui` is a private, non-destructive claude.ai-inspired visual skin for DeepSeek Harness.
 It keeps DSH's layout and behavior intact and overrides theme tokens, typography, and surface styling.
 
+## Reusing native DSH UI
+
+For the skin toggle and other plugin controls, default to native DSH appearance and behavior.
+Match adjacent settings in General.
+Reuse host controls, icons, and theme tokens so the controls follow the active skin.
+Only a general-purpose component portable to other hosts with minimal adaptation may use its own internal design.
+Keep DSH entry points and settings native.
+Check spacing, alignment, and keyboard focus with the skin on and off in light and dark themes and at narrow widths.
+
 ## Minimal workspace skeleton exceptions
 
 - **Build pipeline**: keeps the custom [scripts/build.mts](scripts/build.mts) using TypeScript `transpileModule`
