@@ -12,11 +12,11 @@ importers:
         specifier: 4.2.1
         version: 4.2.1
       '@deepseek-ai/dsh-client-ui-primitives':
-        specifier: 0.3.0-rc.3
-        version: 0.3.0-rc.3(@deepseek-ai/cordis@4.2.1)
+        specifier: 0.3.0-rc.4
+        version: 0.3.0-rc.4(@deepseek-ai/cordis@4.2.1)
       '@deepseek-ai/dsh-client-ui-theme':
-        specifier: 0.3.0-rc.3
-        version: 0.3.0-rc.3(@deepseek-ai/cordis@4.2.1)
+        specifier: 0.3.0-rc.4
+        version: 0.3.0-rc.4(@deepseek-ai/cordis@4.2.1)
       '@types/node':
         specifier: 22.20.5
         version: 22.20.5
@@ -44,13 +44,13 @@ packages:
   '@deepseek-ai/cosmokit@1.10.1':
     resolution: {integrity: sha512-Bt+qKeTm3T+07KAgycJ4CovtSOBeb3XVxqDGa6tKj/UR7qaw2qFeXvGEzdfziQ2pBNSEO21myoREMI6Yy4XyxA==}
 
-  '@deepseek-ai/dsh-client-ui-primitives@0.3.0-rc.3':
-    resolution: {integrity: sha512-cDJbKEBgE/1FT5GE0Cq5VZlfwejzGkluksylrSu4m/RWJEn3kxl8vBFf2Q0p9GP8o3ci/6cMmoCcOVW73YmlkQ==}
+  '@deepseek-ai/dsh-client-ui-primitives@0.3.0-rc.4':
+    resolution: {integrity: sha512-IcHD9a4u5rx8n3+EnO9XBoQh5kUXsojIbAu460AFESArsSgnkQwG1mwtNGrU7YLycZ+MjuPjG/SN/TRHuz6h6A==}
     peerDependencies:
       '@deepseek-ai/cordis': ~4.2.1
 
-  '@deepseek-ai/dsh-client-ui-theme@0.3.0-rc.3':
-    resolution: {integrity: sha512-OyS1qpGjTvIVyClMlWwA1Tl13iiRG7v7YndMI/dmrruXzzsbIWwTk6c7EBx4W+V8RQjevbmfSdL0Gcw5ivjbKg==}
+  '@deepseek-ai/dsh-client-ui-theme@0.3.0-rc.4':
+    resolution: {integrity: sha512-ILPZli59un1sCFd5NXfHYsKMDblH8yUKqSj1CbMJ/Lh7RQwlCUMvSsOpB8ggfMy2BAeZH748ShZNVCWEJHNwZw==}
     peerDependencies:
       '@deepseek-ai/cordis': ~4.2.1
 
@@ -86,11 +86,11 @@ snapshots:
 
   '@deepseek-ai/cosmokit@1.10.1': {}
 
-  '@deepseek-ai/dsh-client-ui-primitives@0.3.0-rc.3(@deepseek-ai/cordis@4.2.1)':
+  '@deepseek-ai/dsh-client-ui-primitives@0.3.0-rc.4(@deepseek-ai/cordis@4.2.1)':
     dependencies:
       '@deepseek-ai/cordis': 4.2.1
 
-  '@deepseek-ai/dsh-client-ui-theme@0.3.0-rc.3(@deepseek-ai/cordis@4.2.1)':
+  '@deepseek-ai/dsh-client-ui-theme@0.3.0-rc.4(@deepseek-ai/cordis@4.2.1)':
     dependencies:
       '@deepseek-ai/cordis': 4.2.1
       '@deepseek-ai/schemastery': 3.20.1
