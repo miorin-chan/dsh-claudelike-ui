@@ -38,3 +38,6 @@ Check spacing, alignment, and keyboard focus with the skin on and off in light a
 - Run `python3 docs/scripts/reflow md <path>` (or `PREK_HOME="${TMPDIR:?}/prek-dsh" git commit`) when editing Markdown.
 - Run `npm test` and `npm run check` (with `DSH_INSTALL_DIR` and `DSH_NODE_EXECUTABLE`
   when verifying Desktop type pins).
+- Screenshots live in `scripts/shots.mts` and are driven
+  by [`@miorin/dsh-plugin-shots`](https://github.com/miorin-chan/dsh-plugin-shots) (`npx @miorin/dsh-plugin-shots`,
+  or `--write` to update `docs/images/` in place).

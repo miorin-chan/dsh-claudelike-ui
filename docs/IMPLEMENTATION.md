@@ -174,8 +174,10 @@
 - **从 GitHub 或 tarball 安装**：GitHub 源安装会触发源码构建，若 pnpm 提示待确认的 Git 构建，
   在 profile 的 `pnpm-workspace.yaml` 的 `allowBuilds` 中允许提示的包键后重跑安装即可。
   也可在本地运行 `pnpm install --frozen-lockfile && npm pack` 生成 `.tgz` 并通过绝对路径安装。
-- **重拍截图**：在具备 Node.js 24、Chrome 与 PATH 上 `dsh` 的环境中运行 `node scripts/capture-screenshots.mts`
-  （若不在工作区 `plugins/` 下则将 `tools` 目录作为首个参数传入），生成 `docs/images/preview-{light,dark}.png`。
+- **重拍截图**：截图脚本位于 `scripts/shots.mts`，
+  由 [`@miorin/dsh-plugin-shots`](https://github.com/miorin-chan/dsh-plugin-shots) 驱动；
+  在具备 Node.js 22.18+、Chrome 与 PATH 上 `dsh` 的环境中运行 `npx @miorin/dsh-plugin-shots --write` 即可
+  重拍 `docs/images/preview-{light,dark}.png`。
 - **字体与配色许可**：代码与鲸鱼轮廓改绘图标按 MIT 授权（底图来自
   [DSH favicon.svg](https://github.com/deepseek-ai/deepseek-harness/blob/4b399c39a6d1479cd84ca591b4d7c88e24d38a96/apps/web/public/favicon.svg)）；
   内置 Figtree、Source Serif 4 与 JetBrains Mono 按 SIL OFL 1.1 授权，许可文本位于 `assets/fonts/OFL-*.txt`；
