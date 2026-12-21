@@ -17,6 +17,7 @@
     "index.js",
     "client.js",
     "cordis.patch.yml",
+    "atlas/settings.json",
     "locale/*.json",
     "README.md",
     "README.zh.md",

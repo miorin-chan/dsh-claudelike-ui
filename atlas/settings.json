@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "owner": "@miorin/dsh-claudelike-ui",
+  "items": [
+    {
+      "id": "enabled",
+      "control": "switch",
+      "title": {
+        "en": "Claude-like UI skin",
+        "zh": "Claude 风格 UI 皮肤"
+      },
+      "options": [
+        {
+          "id": "on",
+          "label": {
+            "de": "Ein",
+            "en": "On",
+            "es": "Activado",
+            "fr": "Activé",
+            "ja": "オン",
+            "pt": "Ativado",
+            "ru": "Вкл.",
+            "zh": "开启"
+          },
+          "target": { "enabled": true }
+        },
+        {
+          "id": "off",
+          "label": {
+            "de": "Aus",
+            "en": "Off",
+            "es": "Desactivado",
+            "fr": "Désactivé",
+            "ja": "オフ",
+            "pt": "Desativado",
+            "ru": "Выкл.",
+            "zh": "关闭"
+          },
+          "target": { "enabled": false }
+        }
+      ]
+    }
+  ]
+}
