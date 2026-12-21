@@ -19,6 +19,8 @@
     "cordis.patch.yml",
     "atlas/settings.json",
     "locale/*.json",
+    "THIRD-PARTY-NOTICES.md",
+    "assets/fonts/OFL-*.txt",
     "README.md",
     "README.zh.md",
     "AGENTS.md",
