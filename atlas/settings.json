@@ -5,6 +5,7 @@
     {
       "id": "enabled",
       "control": "switch",
+      "group": "@miorin/dsh-atlas-profile#layout",
       "title": {
         "en": "Claude-like UI skin",
         "zh": "Claude 风格 UI 皮肤"
