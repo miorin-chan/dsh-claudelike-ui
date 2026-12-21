@@ -15,7 +15,6 @@
 
 ## 安装
 
-需要 DeepSeek Harness `0.2.2-rc.5` 或更新版本（Desktop 与 Web 均适用）。
 可在 **外观模块化改良计划** 中直接开启 **Claude 风格 UI 皮肤**，或单独安装：
 
 - 从 GitHub 安装：`dsh plugin --profile desktop add github:miorin-chan/dsh-claudelike-ui`

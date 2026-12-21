@@ -16,7 +16,6 @@ Toggle **Claude-like UI** in **Settings → General** at any time without disabl
 
 ## Install
 
-Requires DeepSeek Harness `0.2.2-rc.5` or newer on Desktop or Web.
 Enable **Claude-like UI skin** in **Visual Modular Improvement Plan**, or install standalone:
 
 - From GitHub: `dsh plugin --profile desktop add github:miorin-chan/dsh-claudelike-ui`

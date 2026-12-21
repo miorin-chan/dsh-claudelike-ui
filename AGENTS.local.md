@@ -22,8 +22,8 @@ Check spacing, alignment, and keyboard focus with the skin on and off in light a
 - **Build pipeline**: keeps the custom [scripts/build.mts](scripts/build.mts) using TypeScript `transpileModule`
   so bundled WOFF2 fonts under `assets/fonts/` are embedded as base64 data URIs in `client.js`.
 - **Locales**: maintains `en` and `zh` locales (`locale/en.json`, `locale/zh.json`).
-- **Lockfile & engines**: uses `pnpm-lock.yaml` (`pnpm install --frozen-lockfile`)
-  and declares `engines.dsh: ">=0.2.2-rc.5"`.
+- **Lockfile & engines**: uses `pnpm-lock.yaml` (`pnpm install --frozen-lockfile`) and declares a SemVer range
+  in `engines.dsh`.
 
 ## Documentation & verification
 
