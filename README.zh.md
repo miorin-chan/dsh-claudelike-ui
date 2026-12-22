@@ -15,7 +15,7 @@
 
 ## 安装
 
-可在 **外观模块化改良计划** 中直接开启 **Claude 风格 UI 皮肤**，或单独安装：
+选择一种方式安装：
 
 - 从 GitHub 安装：`dsh plugin --profile desktop add github:miorin-chan/dsh-claudelike-ui`
 - 从本地源码安装：在仓库目录运行 `pnpm install --frozen-lockfile`，

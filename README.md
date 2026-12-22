@@ -16,7 +16,7 @@ Toggle **Claude-like UI** in **Settings → General** at any time without disabl
 
 ## Install
 
-Enable **Claude-like UI skin** in **Visual Modular Improvement Plan**, or install standalone:
+Choose one way to install:
 
 - From GitHub: `dsh plugin --profile desktop add github:miorin-chan/dsh-claudelike-ui`
 - From source: run `pnpm install --frozen-lockfile` in a checkout, select the directory in **Plugins → Add plugin**,
