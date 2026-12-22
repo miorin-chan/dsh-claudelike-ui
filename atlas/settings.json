@@ -7,7 +7,13 @@
       "control": "switch",
       "group": "@miorin/dsh-atlas-profile#layout",
       "title": {
+        "de": "UI-Skin im Claude-Stil",
         "en": "Claude-like UI skin",
+        "es": "Aspecto al estilo de Claude",
+        "fr": "Habillage façon Claude",
+        "ja": "Claude 風 UI スキン",
+        "pt": "Aparência no estilo do Claude",
+        "ru": "Оформление в стиле Claude",
         "zh": "Claude 风格 UI 皮肤"
       },
       "options": [
