@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.4 — 2026-12-22
+
+- Localize the plugin title and description in six additional languages and expose the native switch to Atlas.
+- Unify third-party notices into `THIRD-PARTY-NOTICES.md` and refresh bilingual detail pages.
+
 ## 1.0.3 — 2026-12-15
 
 - Support the DSH 0.3.0 release line.
