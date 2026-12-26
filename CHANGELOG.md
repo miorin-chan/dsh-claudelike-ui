@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.5 — 2026-12-26
+
+- Support the DSH 0.4.0 release line.
+
 ## 1.0.4 — 2026-12-22
 
 - Localize the plugin title and description in six additional languages and expose the native switch to Atlas.
