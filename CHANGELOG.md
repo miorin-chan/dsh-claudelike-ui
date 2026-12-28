@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.6 — 2026-12-28
+
+- Update the minimum supported DSH release from the alpha to the release candidate.
+- Run client tests with the shared plugin test kit.
+  The skin itself is unchanged.
+
 ## 1.0.5 — 2026-12-26
 
 - Support the DSH 0.4.0 release line.
