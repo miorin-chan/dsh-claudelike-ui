@@ -275,6 +275,30 @@ const SETTINGS_COPY = {
     title: 'Claude-like UI',
     description: 'Use the Claude-like palette. Turn off to follow the DSH default theme.',
   },
+  ja: {
+    title: 'Claude 風 UI',
+    description: 'Claude 風の配色とフォントを適用します。オフにすると DSH の既定テーマに従います。',
+  },
+  de: {
+    title: 'Claude-Stil',
+    description: 'Verwendet die Farbpalette im Claude-Stil. Ausgeschaltet gilt das DSH-Standarddesign.',
+  },
+  es: {
+    title: 'Estilo de Claude',
+    description: 'Usa la paleta al estilo de Claude. Al desactivarlo, sigue el tema predeterminado de DSH.',
+  },
+  fr: {
+    title: 'Style Claude',
+    description: 'Utilise la palette façon Claude. Désactivé, DSH suit son thème par défaut.',
+  },
+  pt: {
+    title: 'Estilo do Claude',
+    description: 'Usa a paleta no estilo do Claude. Desativado, segue o tema padrão do DSH.',
+  },
+  ru: {
+    title: 'Стиль Claude',
+    description: 'Использует палитру в стиле Claude. При выключении применяется стандартная тема DSH.',
+  },
 } satisfies Record<string, Record<string, string>>
 
 interface SkinToggleProps {
