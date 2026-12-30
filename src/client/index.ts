@@ -284,6 +284,8 @@ interface SkinToggleProps {
   subscribe: (listener: (enabled: boolean) => void) => () => void
 }
 
+type SkinContext = Pick<Context, 'theme' | 'effect'> & { slots?: SlotService; locale?: LocaleService }
+
 interface SlotService {
   inject(owner: string, register: () => unknown): unknown
   register(options: Record<string, unknown>, component: unknown): unknown
@@ -349,7 +351,7 @@ interface SkinRuntime {
  * The plugin effect mounts according to the persisted value; the Settings row
  * calls the same state transition as a user-facing switch.
  */
-function createSkinRuntime(ctx: Context): SkinRuntime {
+function createSkinRuntime(ctx: PluginContext): SkinRuntime {
   let enabled = readEnabled()
   let themeDispose: (() => void) | undefined
   let style: HTMLStyleElement | undefined
@@ -392,9 +394,10 @@ function createSkinRuntime(ctx: Context): SkinRuntime {
   }
 }
 
-export const inject = ['theme', 'slots', 'locale']
+export const inject = ['theme', 'slots', 'locale'] satisfies (keyof SkinContext)[]
+type PluginContext = Pick<SkinContext, (typeof inject)[number] | 'effect'>
 
-export function apply(ctx: Context): void {
+export function apply(ctx: PluginContext): void {
   const skin = createSkinRuntime(ctx)
   ctx.effect(() => {
     if (skin.getEnabled()) skin.mount()
@@ -410,8 +413,8 @@ export function apply(ctx: Context): void {
     return () => { tag.remove() }
   }, 'dsh-claudelike-ui: settings row styles')
 
-  const slots = (ctx as unknown as { slots?: SlotService }).slots
-  const locale = (ctx as unknown as { locale?: LocaleService }).locale
+  const slots = ctx.slots
+  const locale = ctx.locale
   if (locale !== undefined) {
     ctx.effect(() => locale.register(SETTINGS_NS, SETTINGS_COPY), 'dsh-claudelike-ui: settings locale')
   }
