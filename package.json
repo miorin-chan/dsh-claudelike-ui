@@ -1,6 +1,6 @@
 {
   "name": "@miorin/dsh-claudelike-ui",
-  "version": "1.0.6",
+  "version": "1.0.7",
   "license": "MIT",
   "type": "module",
   "description": "A non-destructive claude.ai-inspired visual skin for DeepSeek Harness.",
@@ -11,7 +11,7 @@
     "./icon": "./icon.svg"
   },
   "engines": {
-    "dsh": ">=0.4.0-rc.1 <0.4.1-0"
+    "dsh": ">=0.4.1-alpha.1 <0.4.2-0"
   },
   "files": [
     "index.js",
@@ -38,9 +38,9 @@
     "check": "pnpm run build:tools && pnpm run typecheck && node scripts/build.mjs --check && node scripts/sync-types.mjs --check && pnpm run test:unit"
   },
   "devDependencies": {
-    "@deepseek-ai/cordis": "4.3.0",
-    "@deepseek-ai/dsh-client-ui-primitives": "0.4.0-rc.1",
-    "@deepseek-ai/dsh-client-ui-theme": "0.4.0-rc.1",
+    "@deepseek-ai/cordis": "4.3.1-alpha.1",
+    "@deepseek-ai/dsh-client-ui-primitives": "0.4.1-alpha.1",
+    "@deepseek-ai/dsh-client-ui-theme": "0.4.1-alpha.1",
     "@miorin/dsh-plugin-test-kit": "0.1.1",
     "@types/node": "22.20.5",
     "@types/react": "19.3.3",
