@@ -19,7 +19,7 @@ Check spacing, alignment, and keyboard focus with the skin on and off in light a
 
 ## Minimal workspace skeleton exceptions
 
-- **Build pipeline**: [scripts/build.mts](scripts/build.mts) uses TypeScript for the Host and esbuild for the Client
+- **Build pipeline**: [scripts/build.mts](scripts/build.mts) uses esbuild for the Host schema and the Client
   to inline the shared settings panel and embed WOFF2 fonts under `assets/fonts/` as base64 data URIs in `client.js`.
 - **Locales**: maintains the title and description in all eight languages (`locale/*.json`).
 - **Lockfile & engines**: uses `pnpm-lock.yaml` (`pnpm install --frozen-lockfile`) and declares a SemVer range

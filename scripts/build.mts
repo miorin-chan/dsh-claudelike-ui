@@ -2,30 +2,16 @@ import { readFile, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { build } from 'esbuild'
-import ts from 'typescript'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
 const { name } = JSON.parse(await readFile(join(root, 'package.json'), 'utf8')) as { name: string }
 const check = process.argv.includes('--check')
 
-async function compile(file: string, target: ts.ScriptTarget, module: ts.ModuleKind) {
-  const source = await readFile(join(root, file), 'utf8')
-  const { outputText, diagnostics = [] } = ts.transpileModule(source, {
-    fileName: file,
-    compilerOptions: { target, module, newLine: ts.NewLineKind.LineFeed },
-    reportDiagnostics: true,
-  })
-  if (diagnostics.length > 0) {
-    throw new Error(ts.formatDiagnosticsWithColorAndContext(diagnostics, {
-      getCanonicalFileName: name => name,
-      getCurrentDirectory: () => root,
-      getNewLine: () => '\n',
-    }))
-  }
-  return outputText
-}
-
-const host = await compile('src/host/index.ts', ts.ScriptTarget.ES2022, ts.ModuleKind.ESNext)
+const hostBuild = await build({
+  absWorkingDir: root, entryPoints: ['src/host/index.ts'], bundle: true, write: false,
+  format: 'esm', platform: 'node', target: 'es2022',
+})
+const host = hostBuild.outputFiles[0].text
 // Inline the shared plugin panel. The host supplies React and the native controls.
 const result = await build({
   absWorkingDir: root, entryPoints: ['src/client/index.ts'], bundle: true, write: false,

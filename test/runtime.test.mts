@@ -11,9 +11,24 @@ import {
 const pkgName = '@miorin/dsh-claudelike-ui'
 const id = 'dsh-claudelike-ui'
 
-test('the Host export is the bundle entry', () => {
-  assert.deepEqual(Object.keys(host), ['apply'])
-  assert.equal(host.apply(), undefined)
+test('Host validates the volatile enabled preference and leaves presentation to the detail page', async () => {
+  assert.equal(host.Config({}).enabled.get(), true)
+  assert.equal(host.Config({ enabled: false }).enabled.get(), false)
+  assert.throws(() => host.Config({ enabled: '0' }), /enabled expected/)
+
+  const fiber = {}
+  const settings = []
+  host.apply({
+    fiber,
+    inject(services, callback) {
+      if (services[0] !== 'settings') return
+      callback({
+        effect: run => run(),
+        settings: { configure(options, owner) { assert.equal(owner, fiber); settings.push(options) } },
+      })
+    },
+  })
+  assert.deepEqual(settings, [{ auto: false }])
 })
 
 test('the Client loads lazily and controls the skin only from the plugin detail page', async () => {
