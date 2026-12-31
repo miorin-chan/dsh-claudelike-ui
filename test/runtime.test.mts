@@ -3,6 +3,7 @@ import { readFile } from 'node:fs/promises'
 import { test } from 'node:test'
 import * as host from '@miorin/dsh-claudelike-ui'
 import {
+  createTestConfigForm,
   createTestContext,
   installDomEnvironment,
   loadClientBundle,
@@ -39,7 +40,7 @@ test('the Client loads lazily and controls the skin only from the plugin detail 
   const roots = loaded.createRootManager()
   try {
     assert.deepEqual(Object.keys(loaded.plugin).sort(), ['apply', 'inject'])
-    assert.deepEqual([...loaded.plugin.inject], ['theme', 'slots', 'locale'])
+    assert.deepEqual([...loaded.plugin.inject], ['theme', 'slots', 'locale', 'configForms'])
 
     let activeTokens: Record<string, { light: string; dark: string }> | undefined
     const ctx = createTestContext({
@@ -55,7 +56,9 @@ test('the Client loads lazily and controls the skin only from the plugin detail 
         },
       },
     })
+    const form = ctx.configForms.register(id, createTestConfigForm({ enabled: true }))
     loaded.plugin.apply(ctx)
+    assert.equal(form.writes.length, 0)
 
     const localeDicts = ctx.locale.getNamespace('settings.claudeSkin')
     assert.ok(localeDicts)
@@ -66,11 +69,6 @@ test('the Client loads lazily and controls the skin only from the plugin detail 
     assert.equal(entry.options.key, pkgName)
     assert.equal(entry.options.locale, 'settings.claudeSkin')
     assert.equal(typeof entry.component, 'function')
-    const face = entry.options.inject?.() as {
-      getEnabled: () => boolean
-      setEnabled: (enabled: boolean) => void
-    }
-    assert.equal(face.getEnabled(), true)
 
     const summary = roots.mountSlot(entry, { locale: ctx.locale, ownerProps: { view: 'summary' } })
     assert.ok(!summary.container.firstChild)
@@ -79,14 +77,22 @@ test('the Client loads lazily and controls the skin only from the plugin detail 
     assert.ok(switchEl)
     assert.equal(switchEl.getAttribute('aria-checked'), 'true')
     assert.equal(switchEl.getAttribute('aria-label'), 'Claude-like UI')
-    roots.act(() => { switchEl.click() })
+    assert.ok(!mounted.container.querySelector('.knobs-note'))
+    form.setRejectWrites(true)
+    await roots.act(async () => { switchEl.click() })
+    assert.equal(mounted.container.querySelector('[role=alert]')?.textContent, localeDicts.en.saveFailed)
+    assert.equal(switchEl.getAttribute('aria-checked'), 'true')
+    assert.ok(activeTokens)
+    form.setRejectWrites(false)
+    await roots.act(async () => { switchEl.click() })
+    assert.ok(!mounted.container.querySelector('[role=alert]'))
     assert.equal(activeTokens, undefined)
     assert.equal(styles().length, 0)
-    assert.equal(dom.localStorage.getItem('dsh-claudelike-ui.enabled'), '0')
+    assert.deepEqual(form.getSnapshot().user, { enabled: false })
     assert.equal(switchEl.getAttribute('aria-checked'), 'false')
-    roots.act(() => { face.setEnabled(true) })
+    roots.act(() => form.replaceValue({ enabled: true }))
     assert.ok(activeTokens)
-    assert.equal(dom.localStorage.getItem('dsh-claudelike-ui.enabled'), '1')
+    assert.equal(dom.localStorage.getItem('dsh-claudelike-ui.enabled'), null)
     assert.equal(switchEl.getAttribute('aria-checked'), 'true')
 
     const palette = {
@@ -152,7 +158,7 @@ test('the Client loads lazily and controls the skin only from the plugin detail 
   }
 })
 
-test('a skin turned off before the move stays off until re-enabled from the detail page', () => {
+test('a skin turned off before the move stays off until re-enabled from the detail page', async () => {
   const key = 'dsh-claudelike-ui.enabled'
   const dom = installDomEnvironment({ fromUrl: import.meta.url, initialStorage: { [key]: '0' } })
   const loaded = loadClientBundle(new URL('../client.js', import.meta.url), { expectedId: pkgName })
@@ -170,12 +176,46 @@ test('a skin turned off before the move stays off until re-enabled from the deta
     assert.ok(toggle)
     assert.equal(toggle.getAttribute('aria-checked'), 'false')
     assert.equal(mounts, 0)
-    roots.act(() => { toggle.click() })
+    assert.equal(toggle.disabled, true)
+    const form = ctx.configForms.get(id)
+    await roots.act(async () => {
+      form.publish({ status: 'ready', value: { enabled: true }, base: { enabled: true }, revision: 9 })
+    })
+    assert.deepEqual(form.writes, [{ kind: 'mutate', expectedRevision: 9,
+      ops: [{ op: 'set', path: ['enabled'], value: false }],
+    }])
+    assert.equal(dom.localStorage.getItem(key), null)
+    assert.equal(mounts, 0)
+    assert.equal(toggle.disabled, false)
+    await roots.act(async () => { toggle.click() })
     assert.equal(mounts, 1)
-    assert.equal(dom.localStorage.getItem(key), '1')
+    assert.equal(form.getSnapshot().user.enabled, true)
+    assert.equal(dom.localStorage.getItem(key), null)
   } finally {
     roots.unmountAll()
     ctx.disposeSync()
+    ctx.assertClean()
+    dom.restore()
+  }
+})
+
+test('explicit Host choices beat an old off switch and corrupt keys never seed the profile', () => {
+  const key = 'dsh-claudelike-ui.enabled'
+  const dom = installDomEnvironment({ fromUrl: import.meta.url })
+  try {
+    for (const value of ['0', 'invalid']) {
+      dom.localStorage.setItem(key, value)
+      const ctx = createTestContext({ services: { theme: { overrideTokens: () => () => {} } } })
+      const form = ctx.configForms.register(id, createTestConfigForm({ enabled: true }, {
+        user: value === '0' ? { enabled: true } : {},
+      }))
+      loadClientBundle(new URL('../client.js', import.meta.url), { expectedId: pkgName }).plugin.apply(ctx)
+      assert.ok(document.querySelector('style[data-plugin]'))
+      assert.equal(form.writes.length, 0)
+      ctx.disposeSync()
+      ctx.assertClean()
+    }
+  } finally {
     dom.restore()
   }
 })

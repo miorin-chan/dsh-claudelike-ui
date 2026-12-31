@@ -7,6 +7,8 @@ It pairs warm parchment light surfaces and charcoal dark surfaces with clay acce
 Figtree / Source Serif 4 / JetBrains Mono typography, and softened radii without changing layout,
 shortcuts, or focus behavior.
 Open the plugin details page to toggle **Claude-like UI** without disabling the bundle.
+The switch is shared across clients using the same DSH profile.
+If the profile has no preference, the plugin imports your previous choice from this browser.
 
 ## Screenshots
 

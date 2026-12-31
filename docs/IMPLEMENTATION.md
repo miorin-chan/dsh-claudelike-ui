@@ -12,14 +12,18 @@
 
 ## 插件形态与生命周期
 
-`dsh-claudelike-ui` 通过单个 bundle 的 Client 入口实现视觉层，声明 `inject: ['theme', 'slots', 'locale']`：
+`dsh-claudelike-ui` 的 Host 入口声明可热更新的 `enabled`（默认开启），关闭自动生成的设置表单。
+Client 通过 `configForms` 订阅该配置。
+皮肤开关与插件本身的启停相互独立。
 
 - **Token 层用 `overrideTokens` 而非 `register`**：`ctx.theme.register()` 注册单一 `colorScheme` 主题，
   无法随 DSH 的 `light / dark / system` 偏好自动切换；
   `ctx.theme.overrideTokens('dsh-claudelike-ui', TOKENS)` 接受成对 `{ light, dark }` 值并叠加在内置主题上，
   由皮肤开关与 `ctx.effect` 共同托管挂载与卸载。
-- **皮肤开关**仅在 `plugins.bundle.config` 的本插件详情页展示，沿用 `localStorage` 的 `dsh-claudelike-ui.enabled`。
-  `SkinToggleRow` 使用共享设置面板和原生开关，切换时直接调用 `mount` / `unmount`。
+- **皮肤开关**仅在 `plugins.bundle.config` 的本插件详情页展示。
+  [@miorin/dsh-client-preferences](../../../packages/dsh-client-preferences/README.zh.md) 的 `/profile`
+  入口负责迁移旧键 `dsh-claudelike-ui.enabled`（`0` 表示关闭，`1` 表示开启）。
+  `SkinToggleRow` 用共享设置面板和原生开关提交选择，样式和开关状态跟随订阅值，保存失败时在行内提示。
 
 ## 颜色 token 映射
 

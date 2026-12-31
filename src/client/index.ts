@@ -1,8 +1,10 @@
 import type { Context } from '@deepseek-ai/cordis'
 import { Switch } from '@deepseek-ai/dsh-client-ui-primitives'
 import type { ThemeTokenOverrides } from '@deepseek-ai/dsh-client-ui-theme/client'
-import { KnobRow, KnobsPanel, withKnobsLabels } from '@miorin/dsh-plugin-knobs-ui'
-import { createElement, useEffect, useState } from 'react'
+import type { ConfigForm } from '@deepseek-ai/dsh-client-ui-settings/client'
+import { createProfilePreferences, type ProfilePreferences } from '@miorin/dsh-client-preferences/profile'
+import { KnobRow, KnobsPanel, useKnobConfigForm, useKnobField, withKnobsLabels } from '@miorin/dsh-plugin-knobs-ui'
+import { createElement, useId, useSyncExternalStore } from 'react'
 
 const CLAY = { light: '#AD4E32', dark: '#D97757' }
 const CLAY_FILL = { light: CLAY.light, dark: '#C6613F' }
@@ -239,7 +241,8 @@ body {
 }
 `
 
-const PACKAGE_NAME = '@miorin/dsh-claudelike-ui'
+const ENTRY_ID = 'dsh-claudelike-ui'
+const PACKAGE_NAME = `@miorin/${ENTRY_ID}`
 
 const SETTINGS_NS = 'settings.claudeSkin'
 const SETTINGS_STORAGE_KEY = 'dsh-claudelike-ui.enabled'
@@ -286,15 +289,16 @@ const SETTINGS_COPY = withKnobsLabels({
   },
 })
 
+interface SkinSettings { enabled: boolean }
+
 interface SkinToggleProps {
   view: 'summary' | 'page'
   t?: (key: string) => string
-  getEnabled: () => boolean
-  setEnabled: (enabled: boolean) => void
-  subscribe: (listener: (enabled: boolean) => void) => () => void
+  form: ConfigForm<SkinSettings>
+  skin: ProfilePreferences<SkinSettings>
 }
 
-type SkinContext = Pick<Context, 'theme' | 'effect'> & { slots?: SlotService; locale?: LocaleService }
+type SkinContext = Pick<Context, 'theme' | 'effect' | 'configForms'> & { slots?: SlotService; locale?: LocaleService }
 
 interface SlotService {
   inject(owner: string, register: () => unknown): unknown
@@ -311,56 +315,38 @@ function translate(t: SkinToggleProps['t'], key: string): string {
   return SETTINGS_COPY.en[key as keyof typeof SETTINGS_COPY.en] ?? key
 }
 
-function SkinToggleRow({ view, t, getEnabled, setEnabled, subscribe }: SkinToggleProps) {
-  const [enabled, setLocalEnabled] = useState(getEnabled)
-  useEffect(() => subscribe(value => setLocalEnabled(value)), [subscribe])
+function SkinToggleRow({ view, t, form, skin }: SkinToggleProps) {
+  const { enabled } = useSyncExternalStore(skin.subscribe, skin.getSnapshot)
+  const { status } = useKnobConfigForm(form)
+  const field = useKnobField({
+    value: enabled,
+    status: status === 'ready' && !skin.isReady() ? 'loading' : status,
+    writable: skin.isWritable(),
+    save: next => skin.set('enabled', next),
+  })
+  const id = useId()
   if (view !== 'page') return null
   const title = translate(t, 'title')
   return createElement(KnobsPanel, {
-    scope: PACKAGE_NAME, heading: translate(t, 'heading'), note: translate(t, 'localOnly'),
+    scope: PACKAGE_NAME, heading: translate(t, 'heading'),
   }, createElement(KnobRow, {
-    title, description: translate(t, 'description'), onTitleClick: () => setEnabled(!enabled),
-    control: createElement(Switch, { checked: enabled, label: title, onChange: setEnabled }),
+    title, description: translate(t, 'description'),
+    onTitleClick: field.disabled ? undefined : () => void field.commit(!enabled),
+    feedback: field.rowFeedback(key => translate(t, key), id),
+    control: createElement(Switch, {
+      checked: enabled, disabled: field.disabled, label: title, onChange: field.commit,
+    }),
   }))
 }
 
-function readEnabled(): boolean {
-  try {
-    return globalThis.localStorage?.getItem(SETTINGS_STORAGE_KEY) !== '0'
-  } catch {
-    return true
-  }
+function readLegacyEnabled(): boolean | undefined {
+  const value = globalThis.localStorage?.getItem(SETTINGS_STORAGE_KEY)
+  return value === '1' ? true : value === '0' ? false : undefined
 }
 
-function writeEnabled(enabled: boolean): void {
-  try {
-    globalThis.localStorage?.setItem(SETTINGS_STORAGE_KEY, enabled ? '1' : '0')
-  } catch {
-    // localStorage can be unavailable in restricted browser contexts.
-  }
-}
-
-interface SkinRuntime {
-  getEnabled: () => boolean
-  setEnabled: (enabled: boolean) => void
-  subscribe: (listener: (enabled: boolean) => void) => () => void
-  mount: () => void
-  unmount: () => void
-}
-
-/**
- * Own the token layer and the injected stylesheet behind one boolean state.
- * The plugin effect mounts according to the persisted value; the Settings row
- * calls the same state transition as a user-facing switch.
- */
-function createSkinRuntime(ctx: PluginContext): SkinRuntime {
-  let enabled = readEnabled()
+function mountSkin(ctx: PluginContext, skin: ProfilePreferences<SkinSettings>) {
   let themeDispose: (() => void) | undefined
   let style: HTMLStyleElement | undefined
-  const listeners = new Set<(enabled: boolean) => void>()
-  const notify = (): void => {
-    for (const listener of [...listeners]) listener(enabled)
-  }
   const mount = (): void => {
     if (themeDispose !== undefined) return
     themeDispose = ctx.theme.overrideTokens('dsh-claudelike-ui', TOKENS)
@@ -377,34 +363,35 @@ function createSkinRuntime(ctx: PluginContext): SkinRuntime {
     style?.remove()
     style = undefined
   }
-  return {
-    getEnabled: () => enabled,
-    setEnabled: (next) => {
-      if (enabled === next) return
-      enabled = next
-      writeEnabled(next)
-      if (next) mount()
-      else unmount()
-      notify()
-    },
-    subscribe: (listener) => {
-      listeners.add(listener)
-      return () => { listeners.delete(listener) }
-    },
-    mount,
-    unmount,
+  const render = () => {
+    if (skin.getSnapshot().enabled) mount()
+    else unmount()
+  }
+  render()
+  const unsubscribe = skin.subscribe(render)
+  return () => {
+    unsubscribe()
+    unmount()
   }
 }
 
-export const inject = ['theme', 'slots', 'locale'] satisfies (keyof SkinContext)[]
+export const inject = ['theme', 'slots', 'locale', 'configForms'] satisfies (keyof SkinContext)[]
 type PluginContext = Pick<SkinContext, (typeof inject)[number] | 'effect'>
 
 export function apply(ctx: PluginContext): void {
-  const skin = createSkinRuntime(ctx)
-  ctx.effect(() => {
-    if (skin.getEnabled()) skin.mount()
-    return () => skin.unmount()
-  }, 'dsh-claudelike-ui: claude skin layer')
+  const form = ctx.configForms.get<SkinSettings>(ENTRY_ID)
+  const skin = createProfilePreferences<SkinSettings>(form, {
+    enabled: {
+      defaultValue: true,
+      validate: (value): value is boolean => typeof value === 'boolean',
+      readLegacy: readLegacyEnabled,
+      clearLegacy(value) {
+        if (readLegacyEnabled() === value) globalThis.localStorage.removeItem(SETTINGS_STORAGE_KEY)
+      },
+    },
+  })
+  ctx.effect(() => () => skin.dispose(), 'dsh-claudelike-ui: profile settings')
+  ctx.effect(() => mountSkin(ctx, skin), 'dsh-claudelike-ui: claude skin layer')
 
   const slots = ctx.slots
   const locale = ctx.locale
@@ -416,7 +403,7 @@ export function apply(ctx: PluginContext): void {
       name: 'plugins.bundle.config',
       key: PACKAGE_NAME,
       locale: SETTINGS_NS,
-      inject: () => ({ getEnabled: skin.getEnabled, setEnabled: skin.setEnabled, subscribe: skin.subscribe }),
+      inject: () => ({ form, skin }),
     }, SkinToggleRow))
   }
 }
