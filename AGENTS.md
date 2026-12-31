@@ -11,7 +11,7 @@ It keeps DSH's layout and behavior intact and overrides theme tokens, typography
 ## Reusing native DSH UI
 
 For the skin toggle and other plugin controls, default to native DSH appearance and behavior.
-Match adjacent settings in General.
+Keep the skin toggle on the plugin details page and out of General Settings.
 Reuse host controls, icons, and theme tokens so the controls follow the active skin.
 Only a general-purpose component portable to other hosts with minimal adaptation may use its own internal design.
 Keep DSH entry points and settings native.
@@ -19,8 +19,8 @@ Check spacing, alignment, and keyboard focus with the skin on and off in light a
 
 ## Minimal workspace skeleton exceptions
 
-- **Build pipeline**: keeps the custom [scripts/build.mts](scripts/build.mts) using TypeScript `transpileModule`
-  so bundled WOFF2 fonts under `assets/fonts/` are embedded as base64 data URIs in `client.js`.
+- **Build pipeline**: [scripts/build.mts](scripts/build.mts) uses TypeScript for the Host and esbuild for the Client
+  to inline the shared settings panel and embed WOFF2 fonts under `assets/fonts/` as base64 data URIs in `client.js`.
 - **Locales**: maintains the title and description in all eight languages (`locale/*.json`).
 - **Lockfile & engines**: uses `pnpm-lock.yaml` (`pnpm install --frozen-lockfile`) and declares a SemVer range
   in `engines.dsh`.

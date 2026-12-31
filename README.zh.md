@@ -5,7 +5,7 @@
 为 DeepSeek Harness 提供的非破坏性 claude.ai 风格视觉皮肤。
 以暖米白浅色纸面、深炭黑深色背景、陶土橙强调色、Figtree / Source Serif 4 / JetBrains Mono 字体与柔和圆角替换视觉层，
 不改动原有布局、快捷键或焦点行为。
-可随时在 **设置 → 通用** 开关 **Claude 风格**，无需停用插件。
+在插件详情页即可开启或关闭 **Claude 风格**，无需停用插件。
 
 ## 界面截图
 

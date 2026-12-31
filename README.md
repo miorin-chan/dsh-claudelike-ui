@@ -6,7 +6,7 @@ A non-destructive claude.ai-inspired visual skin for DeepSeek Harness.
 It pairs warm parchment light surfaces and charcoal dark surfaces with clay accents,
 Figtree / Source Serif 4 / JetBrains Mono typography, and softened radii without changing layout,
 shortcuts, or focus behavior.
-Toggle **Claude-like UI** in **Settings → General** at any time without disabling the bundle.
+Open the plugin details page to toggle **Claude-like UI** without disabling the bundle.
 
 ## Screenshots
 

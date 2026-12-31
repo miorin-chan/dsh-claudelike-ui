@@ -18,8 +18,8 @@
   无法随 DSH 的 `light / dark / system` 偏好自动切换；
   `ctx.theme.overrideTokens('dsh-claudelike-ui', TOKENS)` 接受成对 `{ light, dark }` 值并叠加在内置主题上，
   由皮肤开关与 `ctx.effect` 共同托管挂载与卸载。
-- **设置项开关**：在 `settings.general.item`（`order: 13`）注册 `SkinToggleRow` 开关，持久化在 `localStorage`，
-  开关变更直接调用同一套 `mount` / `unmount` 状态转换。
+- **皮肤开关**仅在 `plugins.bundle.config` 的本插件详情页展示，沿用 `localStorage` 的 `dsh-claudelike-ui.enabled`。
+  `SkinToggleRow` 使用共享设置面板和原生开关，切换时直接调用 `mount` / `unmount`。
 
 ## 颜色 token 映射
 
