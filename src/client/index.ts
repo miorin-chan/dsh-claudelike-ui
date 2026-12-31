@@ -1,6 +1,7 @@
 import type { Context } from '@deepseek-ai/cordis'
 import { Switch } from '@deepseek-ai/dsh-client-ui-primitives'
 import type { ThemeTokenOverrides } from '@deepseek-ai/dsh-client-ui-theme/client'
+import { KnobRow, KnobsPanel, withKnobsLabels } from '@miorin/dsh-plugin-knobs-ui'
 import { createElement, useEffect, useState } from 'react'
 
 const CLAY = { light: '#AD4E32', dark: '#D97757' }
@@ -238,70 +239,55 @@ body {
 }
 `
 
-const ROW_CSS = `
-.dsh-claude-skin-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-  padding: 16px 0;
-  border-bottom: 0.5px solid var(--dsw-alias-border-l2);
-}
-.dsh-claude-skin-row-text {
-  flex: 1;
-  min-width: 0;
-}
-.dsh-claude-skin-row-title {
-  font-size: 14px;
-  line-height: 20px;
-  color: var(--dsw-alias-label-primary);
-}
-.dsh-claude-skin-row-description {
-  margin-top: 4px;
-  font-size: 12px;
-  line-height: 18px;
-  color: var(--dsw-alias-label-secondary);
-}
-`
+const PACKAGE_NAME = '@miorin/dsh-claudelike-ui'
 
 const SETTINGS_NS = 'settings.claudeSkin'
 const SETTINGS_STORAGE_KEY = 'dsh-claudelike-ui.enabled'
-const SETTINGS_COPY = {
+const SETTINGS_COPY = withKnobsLabels({
   zh: {
+    heading: '外观',
     title: 'Claude 风格',
     description: '开启时使用 Claude 风格；关闭后跟随 DSH 默认主题',
   },
   en: {
+    heading: 'Appearance',
     title: 'Claude-like UI',
     description: 'Use the Claude-like palette. Turn off to follow the DSH default theme.',
   },
   ja: {
+    heading: '外観',
     title: 'Claude 風 UI',
     description: 'Claude 風の配色とフォントを適用します。オフにすると DSH の既定テーマに従います。',
   },
   de: {
+    heading: 'Darstellung',
     title: 'Claude-Stil',
     description: 'Verwendet die Farbpalette im Claude-Stil. Ausgeschaltet gilt das DSH-Standarddesign.',
   },
   es: {
+    heading: 'Apariencia',
     title: 'Estilo de Claude',
     description: 'Usa la paleta al estilo de Claude. Al desactivarlo, sigue el tema predeterminado de DSH.',
   },
   fr: {
+    heading: 'Apparence',
     title: 'Style Claude',
     description: 'Utilise la palette façon Claude. Désactivé, DSH suit son thème par défaut.',
   },
   pt: {
+    heading: 'Aparência',
     title: 'Estilo do Claude',
     description: 'Usa a paleta no estilo do Claude. Desativado, segue o tema padrão do DSH.',
   },
   ru: {
+    heading: 'Внешний вид',
     title: 'Стиль Claude',
     description: 'Использует палитру в стиле Claude. При выключении применяется стандартная тема DSH.',
   },
-} satisfies Record<string, Record<string, string>>
+})
 
 interface SkinToggleProps {
+  view: 'summary' | 'page'
   t?: (key: string) => string
   getEnabled: () => boolean
   setEnabled: (enabled: boolean) => void
@@ -325,25 +311,17 @@ function translate(t: SkinToggleProps['t'], key: string): string {
   return SETTINGS_COPY.en[key as keyof typeof SETTINGS_COPY.en] ?? key
 }
 
-/**
- * General Settings row that lets the user turn the skin off without disabling
- * the whole bundle. The switch owns only the visual layer; theme tokens and the
- * stylesheet are mounted and retracted together.
- */
-function SkinToggleRow({ t, getEnabled, setEnabled, subscribe }: SkinToggleProps) {
+function SkinToggleRow({ view, t, getEnabled, setEnabled, subscribe }: SkinToggleProps) {
   const [enabled, setLocalEnabled] = useState(getEnabled)
   useEffect(() => subscribe(value => setLocalEnabled(value)), [subscribe])
-  return createElement('div', { className: 'dsh-claude-skin-row' },
-    createElement('div', { className: 'dsh-claude-skin-row-text' },
-      createElement('div', { className: 'dsh-claude-skin-row-title' }, translate(t, 'title')),
-      createElement('div', { className: 'dsh-claude-skin-row-description' }, translate(t, 'description')),
-    ),
-    createElement(Switch, {
-      checked: enabled,
-      label: translate(t, 'title'),
-      onChange: setEnabled,
-    }),
-  )
+  if (view !== 'page') return null
+  const title = translate(t, 'title')
+  return createElement(KnobsPanel, {
+    scope: PACKAGE_NAME, heading: translate(t, 'heading'), note: translate(t, 'localOnly'),
+  }, createElement(KnobRow, {
+    title, description: translate(t, 'description'), onTitleClick: () => setEnabled(!enabled),
+    control: createElement(Switch, { checked: enabled, label: title, onChange: setEnabled }),
+  }))
 }
 
 function readEnabled(): boolean {
@@ -428,25 +406,15 @@ export function apply(ctx: PluginContext): void {
     return () => skin.unmount()
   }, 'dsh-claudelike-ui: claude skin layer')
 
-  ctx.effect(() => {
-    const tag = document.createElement('style')
-    tag.dataset.plugin = 'dsh-claudelike-ui'
-    tag.dataset.pluginCss = 'dsh-claudelike-ui/settings-row.css'
-    tag.textContent = ROW_CSS
-    document.head.appendChild(tag)
-    return () => { tag.remove() }
-  }, 'dsh-claudelike-ui: settings row styles')
-
   const slots = ctx.slots
   const locale = ctx.locale
   if (locale !== undefined) {
     ctx.effect(() => locale.register(SETTINGS_NS, SETTINGS_COPY), 'dsh-claudelike-ui: settings locale')
   }
   if (slots !== undefined) {
-    slots.inject('settings.general.item', () => slots.register({
-      name: 'settings.general.item',
-      id: 'claude-skin',
-      order: 13,
+    slots.inject('plugins.bundle.config', () => slots.register({
+      name: 'plugins.bundle.config',
+      key: PACKAGE_NAME,
       locale: SETTINGS_NS,
       inject: () => ({ getEnabled: skin.getEnabled, setEnabled: skin.setEnabled, subscribe: skin.subscribe }),
     }, SkinToggleRow))

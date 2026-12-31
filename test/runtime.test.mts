@@ -16,7 +16,7 @@ test('the Host export is the bundle entry', () => {
   assert.equal(host.apply(), undefined)
 })
 
-test('the Client loads lazily, installs the skin, and disposes both effects', async () => {
+test('the Client loads lazily and controls the skin only from the plugin detail page', async () => {
   const dom = installDomEnvironment({ fromUrl: import.meta.url })
   const loaded = loadClientBundle(new URL('../client.js', import.meta.url), {
     expectedId: pkgName,
@@ -46,11 +46,9 @@ test('the Client loads lazily, installs the skin, and disposes both effects', as
     assert.ok(localeDicts)
     assert.equal(localeDicts.en.title, 'Claude-like UI')
     const styles = () => [...document.head.querySelectorAll('style')]
-    assert.equal(styles().length, 2)
-    const entry = ctx.slots.require('settings.general.item')
-    assert.equal(entry.options.name, 'settings.general.item')
-    assert.equal(entry.options.id, 'claude-skin')
-    assert.equal(entry.options.order, 13)
+    assert.equal(ctx.slots.size, 1)
+    const entry = ctx.slots.require('plugins.bundle.config')
+    assert.equal(entry.options.key, pkgName)
     assert.equal(entry.options.locale, 'settings.claudeSkin')
     assert.equal(typeof entry.component, 'function')
     const face = entry.options.inject?.() as {
@@ -59,24 +57,22 @@ test('the Client loads lazily, installs the skin, and disposes both effects', as
     }
     assert.equal(face.getEnabled(), true)
 
-    const mounted = roots.mountSlot(entry, { locale: ctx.locale })
+    const summary = roots.mountSlot(entry, { locale: ctx.locale, ownerProps: { view: 'summary' } })
+    assert.ok(!summary.container.firstChild)
+    const mounted = roots.mountSlot(entry, { locale: ctx.locale, ownerProps: { view: 'page' } })
     const switchEl = mounted.container.querySelector('button[role="switch"]') as HTMLButtonElement | null
     assert.ok(switchEl)
     assert.equal(switchEl.getAttribute('aria-checked'), 'true')
     assert.equal(switchEl.getAttribute('aria-label'), 'Claude-like UI')
     roots.act(() => { switchEl.click() })
     assert.equal(activeTokens, undefined)
-    assert.equal(styles().length, 1)
+    assert.equal(styles().length, 0)
+    assert.equal(dom.localStorage.getItem('dsh-claudelike-ui.enabled'), '0')
     assert.equal(switchEl.getAttribute('aria-checked'), 'false')
     roots.act(() => { face.setEnabled(true) })
     assert.ok(activeTokens)
-    assert.equal(styles().length, 2)
+    assert.equal(dom.localStorage.getItem('dsh-claudelike-ui.enabled'), '1')
     assert.equal(switchEl.getAttribute('aria-checked'), 'true')
-
-    const rowStyle = styles().find(item => item.dataset.pluginCss === `${id}/settings-row.css`)
-    assert.ok(rowStyle)
-    assert.equal(rowStyle.textContent?.includes('.dsh-claude-skin-switch'), false)
-    assert.equal(rowStyle.textContent?.includes('.dsh-claude-skin-knob'), false)
 
     const palette = {
       '--dsw-alias-bg-base': { light: '#FAF9F5', dark: '#262624' },
@@ -118,7 +114,7 @@ test('the Client loads lazily, installs the skin, and disposes both effects', as
       assert.equal(typeof light, 'string')
       assert.equal(typeof dark, 'string')
     }
-    assert.equal(styles().length, 2)
+    assert.equal(styles().length, 1)
     const style = styles().find(item => item.dataset.pluginCss === `${id}/claude-ui.css`)
     assert.ok(style)
     assert.equal(style.dataset.plugin, id)
@@ -137,6 +133,34 @@ test('the Client loads lazily, installs the skin, and disposes both effects', as
     assert.equal(activeTokens, undefined)
   } finally {
     roots.unmountAll()
+    dom.restore()
+  }
+})
+
+test('a skin turned off before the move stays off until re-enabled from the detail page', () => {
+  const key = 'dsh-claudelike-ui.enabled'
+  const dom = installDomEnvironment({ fromUrl: import.meta.url, initialStorage: { [key]: '0' } })
+  const loaded = loadClientBundle(new URL('../client.js', import.meta.url), { expectedId: pkgName })
+  const roots = loaded.createRootManager()
+  let mounts = 0
+  const ctx = createTestContext({ services: {
+    theme: { overrideTokens() { mounts++; return () => {} } },
+  } })
+  try {
+    loaded.plugin.apply(ctx)
+    const panel = roots.mountSlot(ctx.slots.require('plugins.bundle.config'), {
+      locale: ctx.locale, ownerProps: { view: 'page' },
+    })
+    const toggle = panel.container.querySelector<HTMLButtonElement>('button[role="switch"]')
+    assert.ok(toggle)
+    assert.equal(toggle.getAttribute('aria-checked'), 'false')
+    assert.equal(mounts, 0)
+    roots.act(() => { toggle.click() })
+    assert.equal(mounts, 1)
+    assert.equal(dom.localStorage.getItem(key), '1')
+  } finally {
+    roots.unmountAll()
+    ctx.disposeSync()
     dom.restore()
   }
 })

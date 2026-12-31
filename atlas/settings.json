@@ -3,14 +3,14 @@
   "owner": "@miorin/dsh-claudelike-ui",
   "flags": {
     "workflowImpact": {
-      "en": "Replaces DSH’s color palette and default fonts across the app. Turn it off anytime in Settings → General, or disable the plugin to restore the original theme.",
-      "zh": "启用后会替换 DSH 全局配色与默认字体。可在「设置 → 通用设置」中随时关闭，或停用插件恢复原有主题。",
-      "ja": "有効にすると、DSH 全体の配色と既定のフォントが切り替わります。「設定 → 一般」でいつでもオフにでき、プラグインを無効にすると元のテーマに戻ります。",
-      "de": "Ersetzt in ganz DSH die Farbpalette und die Standardschriften. Sie können das Design jederzeit unter Einstellungen → Allgemein ausschalten oder das Plugin deaktivieren, um das ursprüngliche Thema wiederherzustellen.",
-      "es": "Reemplaza la paleta de colores y las fuentes predeterminadas en todo DSH. Puede desactivarlo en cualquier momento en Configuración → General o desactivar el complemento para restaurar el tema original.",
-      "fr": "Remplace la palette de couleurs et les polices par défaut dans tout DSH. Vous pouvez le désactiver à tout moment dans Paramètres → Général, ou désactiver le plugin pour retrouver le thème d’origine.",
-      "pt": "Substitui a paleta de cores e as fontes padrão em todo o DSH. Você pode desativar isso a qualquer momento em Configurações → Geral ou desativar o plug-in para restaurar o tema original.",
-      "ru": "Заменяет цветовую палитру и шрифты по умолчанию во всём DSH. Оформление можно в любой момент выключить в разделе «Настройки → Общие» или отключить плагин, чтобы вернуть исходную тему."
+      "en": "Replaces the color palette and default fonts across DSH. Turn off the skin on the plugin details page or disable the plugin to restore the original theme.",
+      "zh": "启用后会替换 DSH 全局配色与默认字体。在插件详情页关闭皮肤或停用插件即可恢复原有主题。",
+      "ja": "DSH 全体の配色と既定のフォントが切り替わります。プラグインの詳細ページでスキンをオフにするか、プラグインを無効にすると元のテーマに戻ります。",
+      "de": "Ersetzt in ganz DSH die Farbpalette und die Standardschriften. Schalten Sie das Design auf der Detailseite des Plugins aus oder deaktivieren Sie das Plugin, um das ursprüngliche Design wiederherzustellen.",
+      "es": "Cambia la paleta de colores y las fuentes predeterminadas de DSH. Para restaurar el tema original, desactiva el diseño en la página de detalles del complemento o desactiva el complemento.",
+      "fr": "Remplace la palette de couleurs et les polices par défaut dans tout DSH. Pour retrouver le thème d’origine, désactivez l’habillage sur la page de détails du plugin ou désactivez le plugin.",
+      "pt": "Substitui a paleta de cores e as fontes padrão em todo o DSH. Para restaurar o tema original, desative a aparência na página de detalhes do plugin ou desative o plugin.",
+      "ru": "Заменяет цветовую палитру и шрифты по умолчанию во всём DSH. Чтобы вернуть исходную тему, выключите оформление на странице плагина или отключите плагин."
     }
   },
   "items": [
