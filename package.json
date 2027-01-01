@@ -1,6 +1,6 @@
 {
   "name": "@miorin/dsh-claudelike-ui",
-  "version": "1.0.7",
+  "version": "1.0.8",
   "license": "MIT",
   "type": "module",
   "description": "A non-destructive claude.ai-inspired visual skin for DeepSeek Harness.",
@@ -44,7 +44,7 @@
     "@deepseek-ai/dsh-client-ui-theme": "0.4.1-alpha.2",
     "@deepseek-ai/dsh-settings": "0.4.1-alpha.2",
     "@deepseek-ai/schemastery": "3.21.1-alpha.3",
-    "@miorin/dsh-client-preferences": "link:../../packages/dsh-client-preferences",
+    "@miorin/dsh-client-preferences": "0.1.1",
     "@miorin/dsh-plugin-knobs-ui": "0.1.6",
     "@miorin/dsh-plugin-shots": "0.1.6",
     "@miorin/dsh-plugin-test-kit": "0.1.1",
