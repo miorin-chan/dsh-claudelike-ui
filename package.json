@@ -11,7 +11,7 @@
     "./icon": "./icon.svg"
   },
   "engines": {
-    "dsh": ">=0.4.1-alpha.1 <0.4.2-0"
+    "dsh": ">=0.4.1-alpha.2 <0.4.2-0"
   },
   "files": [
     "index.js",
@@ -38,12 +38,12 @@
     "check": "pnpm run build:tools && pnpm run typecheck && node scripts/build.mjs --check && node scripts/sync-types.mjs --check && pnpm run test:unit"
   },
   "devDependencies": {
-    "@deepseek-ai/cordis": "4.3.1-alpha.1",
-    "@deepseek-ai/dsh-client-ui-primitives": "0.4.1-alpha.1",
-    "@deepseek-ai/dsh-client-ui-settings": "0.4.1-alpha.1",
-    "@deepseek-ai/dsh-client-ui-theme": "0.4.1-alpha.1",
-    "@deepseek-ai/dsh-settings": "0.4.1-alpha.1",
-    "@deepseek-ai/schemastery": "3.21.1-alpha.1",
+    "@deepseek-ai/cordis": "4.3.1-alpha.3",
+    "@deepseek-ai/dsh-client-ui-primitives": "0.4.1-alpha.2",
+    "@deepseek-ai/dsh-client-ui-settings": "0.4.1-alpha.2",
+    "@deepseek-ai/dsh-client-ui-theme": "0.4.1-alpha.2",
+    "@deepseek-ai/dsh-settings": "0.4.1-alpha.2",
+    "@deepseek-ai/schemastery": "3.21.1-alpha.3",
     "@miorin/dsh-client-preferences": "link:../../packages/dsh-client-preferences",
     "@miorin/dsh-plugin-knobs-ui": "0.1.6",
     "@miorin/dsh-plugin-shots": "0.1.6",
