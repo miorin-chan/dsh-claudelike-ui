@@ -52,7 +52,7 @@ for (const [file, content] of [['index.js', hostBundle], ['client.js', clientBun
     return undefined
   })
   if (current !== content) {
-    console.error(`${file} is missing or stale. Run npm run build.`)
+    console.error(`${file} is missing or stale. Run pnpm run build.`)
     process.exitCode = 1
   } else {
     console.log(`${file} is up to date`)
